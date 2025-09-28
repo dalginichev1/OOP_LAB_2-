@@ -93,17 +93,7 @@ void Array::resize(size_t newSize, unsigned char value)
 {
     unsigned char* newData = new unsigned char[newSize];
 
-    size_t copySize = std::min(_size, newSize);
-
-    if (copySize > 0 && array != nullptr)
-    {
-        std::copy(array, array + copySize, newData);
-    }
-
-    if (newSize > _size)
-    {
-        std::fill(newData + _size, newData + newSize, value);
-    }
+    std::copy(array, array + newSize, newData);
 
     clear();
 
@@ -114,4 +104,5 @@ void Array::resize(size_t newSize, unsigned char value)
 Array::~Array() noexcept
 {
     delete[] array;
+    array = nullptr;
 }
