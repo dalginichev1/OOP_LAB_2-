@@ -18,4 +18,6 @@ int main()
 
     Twelve sub = Twelve::substract(a, b);
     std::cout << Twelve::toString(sub) << std::endl;
+
+    return 0;
 }

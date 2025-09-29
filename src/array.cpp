@@ -4,6 +4,8 @@
 #include <stdexcept>
 #include "array.hpp"
 
+unsigned char* const BASE_ARRAY = new unsigned char[0];
+
 void Array::clear()
 {
     delete[] array;
@@ -17,7 +19,7 @@ void Array::copyFrom(const Array& other)
     std::copy(other.array, other.array + _size, array);
 }
 
-Array::Array(): _size(0), array(nullptr) {};
+Array::Array(): _size(0), array(BASE_ARRAY) {};
 
 Array::Array(size_t size, unsigned char value): _size(size), array(nullptr)
 {
@@ -45,28 +47,6 @@ Array::Array(Array&& other) noexcept: _size(other._size), array(other.array)
 {
     other._size = 0;
     other.array = nullptr;
-}
-
-Array::Array(const std::string& t): _size(t.length()), array(nullptr)
-{
-    array = new unsigned char[_size];
-    for (size_t i = 0; i < _size; ++i)
-    {
-        char c = t[i];
-        if (c >= '0' && c <= '9')
-        {
-            array[_size - i - 1] = c - '0';
-        }
-        else if (c == 'A' || c == 'a')
-        {
-            array[_size - i - 1] = 10;
-        }
-        else
-        {
-            clear();
-            throw std::invalid_argument("Invalid character");
-        }
-    }
 }
 
 unsigned char Array::get(const size_t& index) const

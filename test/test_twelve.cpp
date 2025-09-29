@@ -120,7 +120,7 @@ TEST(TwelveTest, LargeNumbers) {
 
 TEST(TwelveTest, CopyConstructor) {
     Twelve orig("12AB");
-    Twelve copy(original);
+    Twelve copy(orig);
     
     EXPECT_TRUE(Twelve::equals(orig, copy));
     EXPECT_EQ(Twelve::toString(orig), Twelve::toString(copy));
@@ -137,7 +137,7 @@ TEST(TwelveTest, CopyMethod) {
 
 TEST(TwelveTest, MoveConstructor) {
     Twelve orig("12AB");
-    Twelve move(std::move(original));
+    Twelve move(std::move(orig));
     
     EXPECT_EQ(Twelve::toString(move), "12AB");
 }
